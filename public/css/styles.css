@@ -21,7 +21,12 @@
 
 body {
   margin: 0;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-weight: 400;
   font-size: 17px;
   line-height: 1.6;
@@ -159,7 +164,13 @@ img {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--orange) 0%, var(--orange) 50%, var(--ink) 50%, var(--ink) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--orange) 0%,
+    var(--orange) 50%,
+    var(--ink) 50%,
+    var(--ink) 100%
+  );
 }
 
 .nav-links {
@@ -178,7 +189,7 @@ img {
 }
 
 .nav-links a:hover,
-.nav-links a[aria-current='page'] {
+.nav-links a[aria-current="page"] {
   color: var(--orange-dark);
 }
 
@@ -193,7 +204,13 @@ img {
 }
 
 .site-header--home .logo-mark {
-  background: linear-gradient(135deg, var(--orange) 0%, var(--orange) 50%, var(--white) 50%, var(--white) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--orange) 0%,
+    var(--orange) 50%,
+    var(--white) 50%,
+    var(--white) 100%
+  );
 }
 
 .site-header--home .container {
@@ -228,6 +245,77 @@ img {
   padding: 10px 20px;
 }
 
+/* Nav Modal */
+
+.modal-links {
+  display: none;
+}
+
+.openModal-btn,
+.closeModal-btn {
+  display: none;
+}
+
+.openModal-btn {
+  background: none;
+  border: none;
+  color: var(--cream);
+  font-size: 24px;
+}
+
+.closeModal-btn {
+  background: none;
+  color: var(--ink-soft);
+  font-size: 24px;
+}
+
+.menu--open .openModal-btn,
+.menu--open .nav-logo {
+  display: none;
+}
+
+.menu--open .nav-modal {
+  position: absolute;
+  display: flex;
+  padding: 0 20px;
+  top: 1.5rem;
+  right: 1rem;
+  height: 50vh;
+  width: 80vw;
+  background: var(--cream);
+  border-radius: 12px;
+}
+
+.menu--open .closeModal-btn,
+.menu--open .modal-links {
+  display: block;
+}
+
+.menu--open .modal-links {
+  list-style: none;
+}
+
+.menu--open .modal-links .btn {
+  margin-top: 0.5vh;
+  color: var(--white);
+}
+
+.menu--open .modal-links a {
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.menu--open li {
+  margin-bottom: 16px;
+}
+
+.menu--open .closeModal-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  border: none;
+}
+
 /* Home hero */
 
 .hero {
@@ -258,7 +346,8 @@ img {
 }
 
 .hero-media {
-  width: 600px;
+  max-width: 600px;
+  width: 100%;
   flex-shrink: 0;
 }
 
@@ -339,7 +428,7 @@ img {
 }
 
 .check-list li::before {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   top: 6px;
@@ -458,7 +547,7 @@ img {
 }
 
 .icon-dot::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 13px;
   border-radius: 50%;
@@ -746,6 +835,20 @@ img {
   padding-top: 24px;
 }
 
+@media (max-width: 1100px) {
+  .remove-ifModal {
+    display: none;
+  }
+
+  .openModal-btn {
+    display: block;
+  }
+
+  .hero-inner {
+    flex-direction: column-reverse;
+  }
+}
+
 @media (max-width: 768px) {
   h1 {
     font-size: 40px;
@@ -773,6 +876,10 @@ img {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .playbook-grid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+
   .contact-layout {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -788,6 +895,10 @@ img {
     font-size: 34px;
   }
 
+  .hero-actions {
+    justify-content: center;
+  }
+
   .card-grid {
     grid-template-columns: 1fr;
   }
@@ -798,5 +909,16 @@ img {
 
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-height: 400px) {
+  .menu--open .modal-links {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .menu--open .modal-links li {
+    margin-right: 10px;
   }
 }
