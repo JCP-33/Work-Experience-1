@@ -799,6 +799,19 @@ img {
   margin: 0;
 }
 
+/* Honeypot */
+
+
+.form-helper {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+  opacity: 0;
+  height: 0;
+  width: 0;
+  z-index: -1;
+}
+
 /* Footer */
 
 .site-footer {
