@@ -1,5 +1,22 @@
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
+const timingTokenInput = document.getElementById("timingToken");
+
+async function loadTimingToken() {
+  const response = await fetch("/timing-token");
+
+  if (!response.ok) {
+    throw new Error("Could not prepare the form. Please try again.");
+  }
+
+  const { timingToken } = await response.json();
+  timingTokenInput.value = timingToken;
+}
+
+loadTimingToken().catch((error) => {
+  statusEl.textContent = error.message;
+  statusEl.classList.add("form-status--error");
+});
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -12,6 +29,8 @@ form.addEventListener('submit', async (event) => {
   const data = Object.fromEntries(new FormData(form));
 
   try {
+    await loadTimingToken();
+
     const response = await fetch('/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
